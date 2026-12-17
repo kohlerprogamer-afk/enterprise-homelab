@@ -1,40 +1,65 @@
 # Network Topology
 
-## Current Infrastructure
+Last updated: December 17, 2026
 
-```mermaid
-graph TD
-    A[AT&T Home Gateway] -->|Wi-Fi| B[Dell Server]
-    B -->|Ethernet| C[Cisco LAB-SW1]
-    B --> D[Docker]
-    D --> E[Uptime Kuma]
-    E -.->|Ping Monitoring| C
-    C --> F[VLAN 10 - Management]
-    C --> G[VLAN 20 - Servers]
-    C --> H[VLAN 30 - Clients]
-    C --> I[VLAN 40 - Cyberlab]
-    C -.-> J[Cisco Router - Planned]
-    D -.-> K[Pi-hole - Planned]
+## Overview
+
+This homelab uses repurposed Cisco enterprise networking equipment to develop practical networking, cybersecurity, system administration, and infrastructure monitoring skills.
+
+## Current Physical Topology
+
+```
+Cisco 2911 Router (LAB-R1)
+192.168.10.1
+        |
+      Gi0/0
+        |
+     Gi1/0/2
+        |
+Cisco Switch (LAB-SW1)
+192.168.10.2
+        |
+     Gi1/0/1
+        |
+Management Workstation
+192.168.10.100
+        |
+Docker Desktop
+        |
+Uptime Kuma
 ```
 
-## Current Capabilities
+## Management Network
 
-- Network segmentation using VLANs
-- Static IP addressing
-- Continuous infrastructure monitoring
-- Docker container hosting
+| Device | Hostname | IP Address | Status |
+|---|---|---|---|
+| Cisco 2911 | LAB-R1 | 192.168.10.1 | Operational |
+| Cisco Switch | LAB-SW1 | 192.168.10.2 | Operational |
+| Dell Workstation | Management PC | 192.168.10.100 | Operational |
 
-## Planned Improvements
+Subnet mask: 255.255.255.0
 
-- Router integration
-- Inter-VLAN routing
-- Network access controls
-- Household DNS filtering
-- Secure remote management
+## VLAN Architecture
 
-## Diagram Legend
+| VLAN | Name | Subnet | Switch Ports | Status |
+|---|---|---|---|---|
+| 10 | MANAGEMENT | 192.168.10.0/24 | 1–4 | Operational |
+| 20 | SERVERS | 192.168.20.0/24 | 5–8 | Routing planned |
+| 30 | CLIENTS | 192.168.30.0/24 | 9–16 | Routing planned |
+| 40 | CYBERLAB | 192.168.40.0/24 | 17–20 | Routing planned |
 
-- Solid connections represent existing infrastructure.
-- Dashed connections represent monitoring or planned integration.
+VLANs have been created on the switch. Subnets for VLANs 20, 30, and 40 are planned but not yet configured for routing.
 
-This diagram will be updated as the homelab develops.
+## Current Services
+
+- SSH remote administration
+- Docker Desktop
+- Uptime Kuma
+- ICMP availability monitoring
+- Cisco Discovery Protocol
+
+## Security Controls
+
+- SSH version 2 enabled on both network devices.
+- Local administrator authentication.
+-
