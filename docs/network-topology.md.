@@ -1,0 +1,61 @@
+# Network Topology
+
+Last updated: December 17, 2026
+
+## Current Physical Topology
+
+```
+Cisco 2911 (LAB-R1)
+192.168.10.1
+       |
+     Gi0/0
+       |
+    Gi1/0/2
+       |
+Cisco Switch (LAB-SW1)
+192.168.10.2
+       |
+    Gi1/0/1
+       |
+Management Workstation
+192.168.10.100
+       |
+Docker / Uptime Kuma
+```
+
+## VLAN Configuration
+
+| VLAN | Name | Subnet (Planned) | Switch Ports |
+|---|---|---|---|
+| 10 | MANAGEMENT | 192.168.10.0/24 | 1–4 |
+| 20 | SERVERS | 192.168.20.0/24 | 5–8 |
+| 30 | CLIENTS | 192.168.30.0/24 | 9–16 |
+| 40 | CYBERLAB | 192.168.40.0/24 | 17–20 |
+
+## Current Services
+
+- SSH remote administration
+- Uptime Kuma network monitoring
+- Docker Desktop
+- ICMP availability monitoring
+
+## Security Controls
+
+- SSH version 2
+- Local administrator authentication
+- Management subnet access restrictions
+- Telnet disabled
+
+## Planned Infrastructure
+
+- VLAN trunking
+- Inter-VLAN routing
+- Network segmentation policies
+- Pi-hole DNS server
+- VPN server
+- Centralized logging
+- Network traffic analysis
+
+## Current Limitations
+
+Only the management network has verified connectivity. Inter-VLAN routing and isolation testing remain incomplete.
