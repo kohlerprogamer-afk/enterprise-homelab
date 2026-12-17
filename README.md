@@ -57,3 +57,29 @@ $0
 ## Status
 
 Actively under development.
+
+## December 17, 2026 | Network Management and SSH Security
+
+### Completed
+- Configured and verified SSH version 2 on the Cisco 2911 router and Cisco switch.
+- Configured local administrator authentication.
+- Restricted inbound IPv4 SSH access to the management subnet using standard access control lists.
+- Disabled Telnet access on VTY lines.
+- Successfully tested SSH connections from the management workstation.
+- Verified physical network connectivity using Cisco Discovery Protocol (CDP).
+- Saved router and switch configurations.
+
+### Management Network
+
+| Device | IP Address |
+|---|---|
+| LAB-R1 | 192.168.10.1 |
+| LAB-SW1 | 192.168.10.2 |
+| Management workstation | 192.168.10.100 |
+
+### Next Steps
+- Configure VLAN trunking.
+- Implement inter-VLAN routing.
+- Test network segmentation and access restrictions.
+- Back up sanitized device configurations.
+- Deploy additional network services.
