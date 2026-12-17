@@ -1,5 +1,3 @@
-# enterprise-homelab
-
 # Enterprise Networking & Cybersecurity Homelab
 
 ## Overview
